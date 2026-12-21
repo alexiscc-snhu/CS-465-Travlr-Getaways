@@ -1,5 +1,4 @@
-# Travlr Getaways — Module Seven
-
+# Travlr Getaways — Full Stack Project
 The public Express/Handlebars site and Angular administrator SPA use the same MongoDB database.
 
 ## Start the application (Windows PowerShell)
@@ -46,3 +45,29 @@ Tokens expire after one hour. Log out removes the browser token. The SPA hides a
 ## Development scope
 
 This is the course's single-layer authentication demonstration, not a production-ready authorization system. Registration is enabled for the local development server, which binds to loopback; in production mode public registration is disabled. Every registered test user has the same administrative privileges, as allowed by the guide. Browser local storage is used for the token as described in the course; it is vulnerable to script injection if the application is compromised. A real deployment requires distinct roles and provisioning, HTTPS, additional abuse controls, and dependency/security review.
+
+## CS 465 Module Eight Journal
+
+### Architecture
+
+Throughout this project, I used Express, HTML, JavaScript, Handlebars, and Angular to develop a full stack application. Express and Handlebars were used to render the customer-facing website, while Angular was used to create the administrator single-page application (SPA). Unlike the customer-facing website, the SPA allows administrators to interact with the application without refreshing the entire webpage.
+
+MongoDB was used because it provides a flexible way to store data in documents and works well with JavaScript and JSON. Mongoose was also used to define schemas and communicate with the database.
+
+### Functionality
+
+JavaScript is a programming language, whereas JSON is a format used to store and exchange data. JSON connects the frontend and backend by allowing trip information to be exchanged through the Express API.
+
+Throughout the project, I refactored static HTML into dynamic Handlebars templates, separated the API from the customer-facing website, and created reusable Angular components. Reusable components reduce repeated code and make the application easier to maintain and update.
+
+### Testing
+
+The API uses GET to retrieve data, POST to create data, PUT to update data, and DELETE to remove data. I tested the application using Postman and the browser to verify that requests were working properly.
+
+After implementing security, authentication tokens were required to perform administrative operations. I tested the login functionality and verified that the options to add, edit, and delete trips became available after signing in.
+
+### Reflection
+
+This course helped me better understand how the different parts of a full stack application communicate with one another. I gained experience with MongoDB, Express, Angular, Node.js, RESTful APIs, and authentication.
+
+Overall, this project helped me develop my problem-solving and debugging skills while gaining experience building an application from the frontend to the backend. These skills will help me become a more marketable candidate in the software development field.
