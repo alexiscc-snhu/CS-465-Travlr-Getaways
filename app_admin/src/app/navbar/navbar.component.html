@@ -1,0 +1,11 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container d-flex flex-wrap gap-2">
+    <a class="navbar-brand" routerLink="/">Travlr Getaways Admin</a>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="text-light me-2" *ngIf="auth.isLoggedIn()">Signed in as {{auth.getCurrentUser()?.name}}</span>
+      <a class="btn btn-outline-light" href="http://localhost:3000/travel" target="_blank" rel="noopener">Customer website</a>
+      <a class="btn btn-primary" routerLink="/login" *ngIf="!auth.isLoggedIn()">Log In</a>
+      <button type="button" class="btn btn-outline-light" (click)="logout()" *ngIf="auth.isLoggedIn()">Log Out</button>
+    </div>
+  </div>
+</nav>

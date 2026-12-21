@@ -1,0 +1,30 @@
+require('./app_api/config/security');
+const express = require('express');
+const path = require('path');
+const hbs = require('hbs');
+const passport = require('./app_api/config/passport');
+const app = express();
+app.use(passport.initialize());
+app.set('views', path.join(__dirname, 'app_server', 'views'));
+app.set('view engine', 'hbs');
+hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/', require('./app_server/routes/index'));
+app.use('/travel', require('./app_server/routes/travel'));
+app.use(express.json({limit: '64kb'}));
+app.use(express.urlencoded({extended: false, limit: '64kb'}));
+app.use('/api', (req, res, next) => {
+  res.set('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+app.use('/api', require('./app_api/routes/index'));
+app.use('/api', (err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err.type === 'entity.parse.failed') return res.status(400).json({message: 'Invalid JSON request.'});
+  if (err.status === 413) return res.status(413).json({message: 'Request body too large.'});
+  return res.status(500).json({message: 'Internal server error.'});
+});
+module.exports = app;

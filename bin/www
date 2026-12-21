@@ -1,0 +1,11 @@
+#!/usr/bin/env node
+const app = require('../app');
+const { mongoose, connect } = require('../app_api/models/db');
+const port = process.env.PORT || 3000;
+const User = require('../app_api/models/user');
+connect().then(() => User.init()).then(() => {
+  const server = app.listen(port, '127.0.0.1', () => console.log(`Travlr running at http://localhost:${port}`));
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.once(signal, () => server.close(async () => { await mongoose.disconnect(); process.exit(0); }));
+  }
+}).catch(async err => { console.error(err); await mongoose.disconnect(); process.exitCode = 1; });

@@ -1,0 +1,21 @@
+<section class="mx-auto" style="max-width: 470px">
+  <h1 class="mb-3">{{registering ? 'Register' : 'Admin Login'}}</h1>
+  <form #form="ngForm" (ngSubmit)="onSubmit()" class="card card-body shadow-sm">
+    <div *ngIf="formError" role="alert" class="alert alert-danger">{{formError}}</div>
+    <div *ngIf="registering" class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" name="name" class="form-control" [(ngModel)]="credentials.name" required maxlength="120" autocomplete="name">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email address</label>
+      <input id="email" type="email" name="email" class="form-control" [(ngModel)]="credentials.email" required email maxlength="254" autocomplete="email">
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input id="password" type="password" name="password" class="form-control" [(ngModel)]="credentials.password" required [minlength]="registering ? 12 : 1" maxlength="256" [attr.autocomplete]="registering ? 'new-password' : 'current-password'">
+      <small *ngIf="registering" class="form-text">Use at least 12 characters.</small>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || busy">{{busy ? 'Please wait...' : (registering ? 'Create Account' : 'Sign In')}}</button>
+    <button type="button" class="btn btn-link mt-2" [disabled]="busy" (click)="toggleMode()">{{registering ? 'Already registered? Sign in' : 'Create a local test account'}}</button>
+  </form>
+</section>
